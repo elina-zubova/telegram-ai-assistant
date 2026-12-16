@@ -3,3 +3,15 @@ data/
 __pycache__/
 *.pyc
 .DS_Store
+.venv/
+.env.*
+*.session*
+*.sqlite*
+*.db
+*.log
+client_secret*.json
+credentials*.json
+token*.json
+*.pem
+.pytest_cache/
+.ruff_cache/

@@ -15,15 +15,16 @@ from google_auth import PERSONAL_SCOPES, load_credentials
 
 
 class CalendarClient:
-    def __init__(self, token_path: str, calendar_id: str = "primary", default_tz: str = "UTC"):
+    def __init__(self, token_path: str, calendar_id: str = "primary", default_tz: str = "UTC", scopes=None):
         self.token_path = token_path
         self.calendar_id = calendar_id
         self.default_tz = default_tz
+        self.scopes = scopes or PERSONAL_SCOPES
         self._service = None
 
     def _get_service(self):
         if self._service is None:
-            creds = load_credentials(self.token_path, PERSONAL_SCOPES, account="personal")
+            creds = load_credentials(self.token_path, self.scopes, account="personal")
             self._service = build("calendar", "v3", credentials=creds, cache_discovery=False)
         return self._service
 

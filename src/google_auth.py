@@ -5,7 +5,7 @@ Two accounts on one OAuth client:
 - work:     Gmail, READ-ONLY
 
 No browser login happens here: the bot runs on a headless server and would just hang.
-First-time authorization runs locally: `python scripts/google_login.py personal|work`.
+First-time authorization runs locally: `python main.py google personal|work`.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class GoogleAuthError(RuntimeError):
 
 
 def load_credentials(token_path: str, scopes: list[str], account: str = "personal") -> Credentials:
-    hint = f"Run locally: python scripts/google_login.py {account}, then copy the token to the server."
+    hint = f"Run locally: python main.py google {account}."
     if not Path(token_path).exists():
         raise GoogleAuthError(f"Google ({account}) not connected: {token_path} is missing. {hint}")
 
