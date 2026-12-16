@@ -1,4 +1,4 @@
-"""Optional integrations. Only explicit commands call external providers."""
+"""Optional integrations called by commands or explicitly enabled routines."""
 
 from datetime import datetime, time, timedelta
 from setup_local import DATA

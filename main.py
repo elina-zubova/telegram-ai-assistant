@@ -18,6 +18,17 @@ def demo():
     r.finish(n, day)
     r.tick(day, "morning", "Stretch")
     print("Offline demo / Демо без сети", r.week(day))
+    from journal import Journal
+
+    journal = Journal(r)
+    journal.record(
+        day,
+        [
+            {"kind": "idea", "text": "A walking meeting"},
+            {"kind": "expense", "text": "4 EUR tea"},
+        ],
+    )
+    print(journal.report(day, 7))
     r.db.close()
 
 
@@ -44,7 +55,7 @@ if __name__ == "__main__":
         else:
             try:
                 app.run_polling(
-                    allowed_updates=["message", "callback_query"],
+                    allowed_updates=["message", "channel_post", "callback_query"],
                     drop_pending_updates=False,
                 )
             except Exception:
